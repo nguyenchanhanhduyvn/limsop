@@ -1,0 +1,35 @@
+APP LIM POS CHO ANDROID (in Bluetooth, nhớ máy in)
+
+Gói này là mã nguồn của app. App chỉ là "khung" mở phần mềm POS của bạn
+và thêm khả năng in thẳng ra máy in Bluetooth. Dữ liệu vẫn nằm trong Google Sheet như cũ.
+
+PHẦN A - TẠO FILE CÀI APP (làm 1 lần, miễn phí, khoảng 10 phút)
+1. Vào github.com, đăng ký tài khoản miễn phí (nếu chưa có).
+2. Bấm dấu + góc trên phải > New repository. Đặt tên (ví dụ lim-pos), chọn Private, bấm Create repository.
+3. Giải nén file zip này trên máy tính. Trong trang repository, bấm "uploading an existing file",
+   kéo thả TOÀN BỘ nội dung đã giải nén vào (gồm thư mục app, thư mục .github, và các file
+   build.gradle, settings.gradle, gradle.properties). Bấm Commit changes.
+   - Nếu thư mục ".github" không lên được: bấm Add file > Create new file, gõ tên
+     .github/workflows/build.yml rồi dán nội dung file build.yml trong gói này, bấm Commit.
+4. Vào tab Actions. Chờ workflow "Build APK" chạy xong (khoảng 3-6 phút, hiện dấu tích xanh).
+   Nếu không tự chạy: chọn "Build APK" > Run workflow.
+5. Bấm vào lần chạy vừa xong, kéo xuống mục Artifacts, tải "LimPOS-apk" (file zip).
+   Giải nén ra file app-debug.apk.
+   Nếu hiện dấu X đỏ: bấm vào lần chạy, copy dòng lỗi gửi cho người hỗ trợ để sửa.
+
+PHẦN B - CÀI VÀ DÙNG TRÊN ĐIỆN THOẠI ANDROID
+1. Gửi file app-debug.apk sang điện thoại (Zalo, Drive, cáp...), mở file và cài.
+   Android sẽ hỏi cho phép cài từ nguồn này: chọn Cho phép.
+2. Vào Cài đặt > Bluetooth của điện thoại, bật máy in và ghép đôi (mã thường là 0000 hoặc 1234).
+3. Mở app Lim POS. Lần đầu: dán link phần mềm (link kết thúc bằng /exec). Cho phép quyền Bluetooth.
+   Đăng nhập như bình thường.
+4. Vào Cài đặt in (nút trên thanh trên cùng, hoặc mục Thêm trên điện thoại):
+   chọn "Máy in Bluetooth", chọn tên máy in, chọn khổ giấy 58 hoặc 80mm, bấm Lưu. Bấm In thử.
+   App nhớ máy in: từ lần sau bấm In hóa đơn là in luôn.
+
+LƯU Ý
+- Link phần mềm phải được triển khai ở chế độ "Bất kỳ ai" (Anyone), vì Google không cho
+  đăng nhập tài khoản Google bên trong app dạng này.
+- Trong app, nút tải CSV và in báo cáo A4 không dùng được; hãy mở báo cáo bằng Chrome trên điện thoại/máy tính.
+- Chọn ảnh quét mã QR trong app sẽ mở bộ chọn tệp/ảnh của điện thoại.
+- Đây là file cài trực tiếp (debug), không cần Google Play, không mất phí.
